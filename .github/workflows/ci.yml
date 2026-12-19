@@ -1,19 +1,19 @@
-name: CI
+name: Package CI
 
 on:
-  push:
-  pull_request:
+    push:
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
 
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: shivammathur/setup-php@v2
+    ci:
+        uses: yukazakiri/koakademy-modules/.github/workflows/reusable-module-ci.yml@master
         with:
-          php-version: '8.5'
-          extensions: mbstring, sqlite3, pdo_sqlite
-          coverage: none
-      - uses: ramsey/composer-install@v3
-      - run: composer validate --no-check-publish --strict
-      - run: composer test
+            module_name: Forms
+            composer_package: koakademy/forms
+            run_host_tests: false
+            php_version: '8.5.12'
+            strict_composer_publish: false
