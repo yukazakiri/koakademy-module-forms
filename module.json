@@ -21,6 +21,13 @@
         "evaluations",
         "student-information"
     ],
+    "mcp": {
+        "enabled_by_default": true,
+        "prefix": "forms",
+        "skills": ["resources/mcp/skills"],
+        "redact_keys": ["token_hash", "invitation_token", "recipient_email", "respondent_email", "respondent_identifier"],
+        "instructions": "Use forms-* tools and module://forms/overview to inspect forms/templates, manage form lifecycle, analyze responses with sensitive-field masking, preview/send invitations, apply student profile mappings (Admin), or list pending invitations (Student)."
+    },
     "priority": 0,
     "providers": [
         "Modules\\Forms\\Providers\\FormsServiceProvider"
