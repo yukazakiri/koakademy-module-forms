@@ -269,3 +269,19 @@ Marketplace alone only refreshes catalog metadata.
 ## License
 
 AGPL-3.0-or-later
+
+
+## MCP & AI Agent Support
+
+When installed inside a KoAkademy host with `laravel/mcp` enabled, this module dynamically registers tenant-isolated MCP primitives into both `KoAkademyServer` and KoAkademy's built-in AI agents:
+
+- **Tools (prefix `forms-`):**
+  - `forms-catalog-tool` (Admin) — list forms, inspect form schemas/fields, and list templates.
+  - `forms-manage-lifecycle-tool` (Admin) — create forms from templates, update metadata, preview/publish, and preview/close (`confirm=true`).
+  - `forms-responses-analytics-tool` (Admin) — aggregate summaries and response listings with anonymous-identity protection and automatic `is_sensitive` field masking.
+  - `forms-workflow-actions-tool` (Admin) — preview/queue invitations and preview/apply student profile mappings (`confirm=true`).
+  - `forms-my-invitations-tool` (Student) — strictly self-scoped pending/completed invitations (never exposes invitation tokens or peer data).
+- **Resource:** `module://forms/overview`.
+- **Prompt:** `forms-campaign-assistant-prompt`.
+- **Skill:** `resources/mcp/skills/forms-workflows/SKILL.md`.
+- **Audit Redaction:** `token_hash`, `invitation_token`, `recipient_email`, `respondent_email`, `respondent_identifier`.
